@@ -22,6 +22,9 @@
 ### 1. Mapping missing values or null values
 To ensure that the data cleaning process didn't change values than required `Python` was used to get the exact amount of missing values in each column 
 
+![Null Values](Null-Values.png)
+
+
 ### 2. Staging and data protection
 To preserve data integrity and ensure reproducibility, all  changes were done on staging copies (`sales_staging` and `sales_staging2`) instead of sales which is the source table
 
@@ -70,13 +73,18 @@ Using `sales_staging2` five core business questions were answered :
 * **Query focus:** Compare before discount revenue(`Unit Price * QUantity`) against actual `sales_amount` per product
 * **Key findings:** The top sellings products took the largest discount totals. The **Probook 16 laptop lost $96.9k in discounts** followed by **Aerobook 14 laptop losing $88.3k** followed by **Edgetab 11 tablet at  $42.6k lost in discounts**
 
+  ![Revenue loss](Revenue-loss-by-discount.png)
+
 ### 4. Sales channel and geographical performance 
 * **Query focus:** Revenue, order volume by `Sales_channel` , `country` and `region`
 * **Key findings:** **Online** led in total revenue  **$3.11M** across 8195 orders but **B2B portal** generated the highest value per order generating **$2.12M** in revenue across 2124 orders bringing the average per order to roughly **$999 per order**. By country the **United states** led by **$3.50M** across **7544 orders**  followed by the **United Kingdom** at **$1,33M** across **2981 orders** and **Canada** at **$1.20M**. By region **England** led in revenue at **$1.33M** followed by the **Northeast** at **$1.00M** then the **West** at **$992.442K**
 
 ### 5. Discount impact and data anamoly
 * **Query focus:** Order count, average `profit` and average revenue grouped by discount tiers
-* **Key findings:** average profit drops sharply as dicounts rises from **$120.69** at 0% discount to **$1.80** at 25% before heading into negatives at 30% discount(**-$22.47**). Order counts also drops with the increase in discount amounts from **7651 orders** at 0% discount to **10 orders** at 30% 
+* **Key findings:** average profit drops sharply as dicounts rises from **$120.69** at 0% discount to **$1.80** at 25% before heading into negatives at 30% discount(**-$22.47**). Order counts also drops with the increase in discount amounts from **7651 orders** at 0% discount to **10 orders** at 30%
+* 
+![Discount Impact](Discount-Impact.png)
+
 * **Data anamoly:** Single order outliers dicounts appeared at 45%, 60% and 110% a reminder to check numerical ranges before running aggregation
 
 ## Limitations and next project improvements
