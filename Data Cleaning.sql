@@ -30,7 +30,7 @@ from Sales_CTE
 where ROW_NUM > 1
 order by 1;
 
-select ss.Transaction_ID, ss.Order_ID, ss.Customer_ID, ss.Customer_Name, ss.Customer_Age, ss.Customer_Gender, ss.Customer_Segment, ss.Order_Date, ss.Order_Time, ss.Sales_Channel, ss.Store_ID, ss.Store_Name, ss.Country, ss.Region, ss.City, ss.Product_ID, ss.Product_Name, ss.Product_Category, ss.Product_Subcategory, ss.Quantity, ss.Unit_Price, ss.Discount_Percentage, ss.Sales_Amount, ss.Cost_Amount, ss.Profit, ss.Payment_Method, ss.Order_Status, ss.Shipping_Method, ss.Delivery_Days, ss.Return_Flag, ss.Return_Reason, ss.Sales_Representative, ss.Promotion_Code, ss.Customer_Rating, ss.Inventory_Level, ss.Order_Year  
+select *  
 from sales_staging ss 
 where ss.Transaction_ID = 'T02015596';
 
